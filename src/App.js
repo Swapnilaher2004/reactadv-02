@@ -1,23 +1,22 @@
-import logo from './logo.svg';
 import './App.css';
+import Header from './component/Header';
+import Blogs from './component/Blogs';
+import Pagination from './component/Pagination';
+import { useContext, useEffect } from 'react';
+import { Appcotext } from './ContexApp/AppContex';
 
 function App() {
+  const { fetchBlogsPost } = useContext(Appcotext);
+
+  useEffect(() => {
+    fetchBlogsPost();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white">
+      <Header />
+      <Blogs />
+      <Pagination />
     </div>
   );
 }
